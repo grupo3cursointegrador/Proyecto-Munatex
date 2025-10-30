@@ -1,0 +1,63 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%
+  // Este archivo es un fragmento (JSPF) que abre <html>, <body>, <header> y <main>.
+  // Se cierra en /WEB-INF/jsp/includes/footer.jspf
+%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="uri" value="${pageContext.request.requestURI}" />
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MUNATEX - Moda Femenina</title>
+  <link rel="stylesheet" href="${ctx}/assets/css/style.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="${ctx}/">
+      <img src="<c:url value='/assets/img/brand/logo.png'/>" alt="MUNATEX" class="logo">
+    </a>
+    <span class="brand-name">MUNATEX</span>
+  </div>
+
+  <nav class="nav">
+    <a href="${ctx}/"
+       class="${(uri == ctx || fn:endsWith(uri,'/')) ? 'active' : ''}">
+      Inicio
+    </a>
+
+    <a href="${ctx}/productos"
+       class="${fn:endsWith(uri,'/productos') ? 'active' : ''}">
+      Productos
+    </a>
+
+    <a href="${ctx}/carrito"
+       class="cart-link ${fn:endsWith(uri,'/carrito') ? 'active' : ''}">
+      Carrito
+      <span class="badge">
+        <c:out value="${sessionScope.cartCount != null ? sessionScope.cartCount : 0}"/>
+      </span>
+    </a>
+
+    <a href="${ctx}/about.jsp">Nosotros</a>
+
+    <!-- ▼ Autenticación -->
+    <c:choose>
+      <c:when test="${not empty sessionScope.authUser}">
+        <span class="welcome">Hola, <c:out value="${sessionScope.authUser}"/></span>
+        <a href="${ctx}/logout">Salir</a>
+      </c:when>
+      <c:otherwise>
+        <a href="${ctx}/login">Iniciar sesión</a>
+      </c:otherwise>
+    </c:choose>
+    <!-- ▲ Autenticación -->
+  </nav>
+</header>
+
+<main class="container">

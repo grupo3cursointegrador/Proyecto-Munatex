@@ -1,0 +1,77 @@
+:root{
+  --blue:#0A3D62;
+  --blue-light:#74B9FF;
+  --bg:#F5F8FA;
+  --muted:#DFE6E9;
+  --text:#1A2B3C;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--bg);}
+a{color:var(--blue);text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:var(--blue);color:var(--white);position:sticky;top:0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img.logo{height:56px;width:56px;display:block}
+.brand-name{font-weight:700;letter-spacing:.5px}
+.nav a{color:#fff;margin:0 8px;opacity:.95}
+.nav a:hover{opacity:1;text-decoration:underline}
+.btn,.btn-outline{padding:10px 16px;border-radius:10px;border:0;display:inline-block}
+.btn{background:var(--blue-light);color:#003}
+.btn:hover{filter:brightness(0.95)}
+.btn-outline{border:2px solid var(--white);color:#fff;background:transparent}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+
+.hero{background:linear-gradient(135deg, var(--blue) 0%, #154d7e 70%);color:#fff;padding:60px;border-radius:18px;margin:16px 0;text-align:center}
+.hero .btn{margin-top:12px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.card{background:#fff;padding:18px;border-radius:14px;box-shadow:0 6px 24px rgba(10,61,98,0.07)}
+.card h3{margin-top:8px}
+
+.catalogo{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.product{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(10,61,98,0.07)}
+.product img{width:100%;height:210px;object-fit:cover}
+.product .info{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+
+.product-detail{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 24px rgba(10,61,98,0.07)}
+.detail-image{width:100%;height:420px;object-fit:cover;border-radius:12px}
+.selectors{display:flex;gap:16px;margin:12px 0}
+.selectors select,.selectors input{padding:8px;border:1px solid var(--muted);border-radius:10px;background:#fff}
+
+.table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(10,61,98,0.07)}
+.table th,.table td{padding:12px;border-bottom:1px solid var(--muted)}
+.cell-prod{display:flex;align-items:center;gap:10px}
+.cell-prod img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.checkout{display:flex;gap:12px;justify-content:flex-end;margin-top:12px}
+
+.filters{display:flex;gap:8px;margin:8px 0}
+.filters input,.filters select{padding:10px;border:1px solid var(--muted);border-radius:10px;background:#fff}
+
+.auth{max-width:420px;margin:0 auto;background:#fff;padding:22px;border-radius:14px;box-shadow:0 6px 24px rgba(10,61,98,0.07)}
+.form label{display:block;margin:10px 0}
+.form input{width:100%;padding:10px;border:1px solid var(--muted);border-radius:10px}
+
+.about .stores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.store-card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 6px 24px rgba(10,61,98,0.07)}
+
+.footer{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:#0b3556;color:#fff;margin-top:40px}
+.social a{color:#fff;margin-left:12px;opacity:.9}
+.social a:hover{opacity:1;text-shadow:0 0 5px #0ef, 0 0 10px #0ef, 0 0 20px #0ef, 0 0 40px #0ef}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .catalogo{grid-template-columns:repeat(2,1fr)}
+  .product-detail{grid-template-columns:1fr}
+  .about .stores{grid-template-columns:1fr}
+}
+
+/* sticky footer */
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+main.container{flex:1 0 auto}
+.footer{margin-top:auto}
+
+.cart-link{position:relative;padding-right:14px}
+.cart-link .badge{position:absolute;top:-6px;right:-10px;background:#74B9FF;color:#003;border-radius:999px;font-weight:700;font-size:.75rem;padding:2px 6px;min-width:22px;text-align:center}
